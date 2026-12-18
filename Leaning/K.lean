@@ -613,4 +613,10 @@ def applyConstant (name : Name) : TacticM Unit := do
   let cst ← mkConstWithFreshMVarLevels name
   liftMetaTactic (fun goal ↦ MVarId.apply goal cst)
 
+/- fun (m n : ℕ) (hm : m = 2*n+1) (h : Even m) => -/
+/-   Even.rec (motive := fun a _ => ∀ n, a = 2*n+1 → False) -/
+/-     (zero 分支) (add_two 分支) -/
+/-     m h                    -- : ∀ n, m = 2*n+1 → False -/
+/-     n hm                   -- ← 原来的 n 和 hm 在这里被喂进去 -/
+
 end K
